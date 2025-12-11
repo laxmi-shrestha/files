@@ -1,0 +1,42 @@
+<?php
+$gender='';
+if($_SERVER['REQUEST_METHOD']=='POST'){
+    print_r($_POST);
+    echo"<br>";
+
+    $gender= $_POST['gender'];
+
+    if(strcmp ($gender, "M")==0){
+        $selected ="Male";
+    }elseif(strcmp($gender,"F")==0){
+        $selected ="Female";
+    }else{
+        $selected ="other";
+    }
+
+    echo " You selected $selected";
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Button</title>
+</head>
+<body>
+    <form action="" method="POST">
+    Gender:
+    <input type="radio" name="gender" value="M" <?php 
+    if($gender=='M')
+        echo "checked"; ?>>Male
+    <input type="radio" name="gender" value="F"  <?php 
+    if($gender=='F')
+        echo "checked"; ?>>Female
+    <input type="radio" name="gender" value="O"  <?php 
+    if($gender=='O')
+        echo "checked"; ?>>others <br>
+    <button type="submit">Find Gender</button>
+    </form>
+</body>
+</html>

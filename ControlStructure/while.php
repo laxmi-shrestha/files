@@ -1,0 +1,16 @@
+<?php
+$i=1;
+while($i<=10){
+    echo$i."\n";
+    $i++;
+}
+echo"<pre>";
+echo"Do-while";
+echo"<pre>";
+$i=5;
+do{
+    echo$i."\n";
+    $i++;
+}
+   while($i<=10);
+?>
